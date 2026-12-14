@@ -1,67 +1,123 @@
-# E-Learning Platform
+# EduCare — E-Learning Platform
 
-A full-stack e-learning platform designed to facilitate online education by connecting students and professors through a modern web application.
+![Angular](https://img.shields.io/badge/Frontend-Angular%2016-DD0031?logo=angular&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
 
-The platform provides course management, student enrollment, educational content, quizzes, meeting scheduling, and learning progress tracking.
+**EduCare** is a full-stack e-learning platform that connects students and professors through a modern, secure web application. It brings together course management, enrollment, multimedia learning content, quizzes, meeting scheduling, progress tracking, discussion forums, and email notifications in a single, cohesive experience.
+
+EduCare was developed as a team project by **Ikram AYOUB** and **Syrine ELAYEB**.
+
+---
+
+## Table of Contents
+
+- [EduCare — E-Learning Platform](#educare--e-learning-platform)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Features](#features)
+    - [Students](#students)
+    - [Professors](#professors)
+    - [Security and Notifications](#security-and-notifications)
+  - [Screenshots](#screenshots)
+  - [Technology Stack](#technology-stack)
+  - [Project Structure](#project-structure)
+  - [Getting Started](#getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Clone the Repository](#clone-the-repository)
+    - [Backend Setup](#backend-setup)
+      - [1. Configure environment variables](#1-configure-environment-variables)
+      - [2. Start the backend](#2-start-the-backend)
+    - [Frontend Setup](#frontend-setup)
+  - [Build](#build)
+  - [Testing](#testing)
+  - [API Modules](#api-modules)
+  - [Roadmap](#roadmap)
+  - [Contributing](#contributing)
+  - [Team](#team)
+  - [Repository](#repository)
+
+---
 
 ## Overview
 
-The application is composed of three main components:
+EduCare follows a classic three-tier architecture:
 
-* **Frontend:** Angular application providing the user interface.
-* **Backend:** Spring Boot application providing REST APIs and business logic.
-* **Database:** MySQL for persistent data storage.
+| Component    | Description                                                    |
+| ------------ | -------------------------------------------------------------- |
+| **Frontend** | Angular single-page application providing the user interface.  |
+| **Backend**  | Spring Boot application exposing REST APIs and business logic. |
+| **Database** | MySQL for persistent data storage.                             |
 
-The project follows a full-stack architecture where the Angular frontend communicates with the Spring Boot backend through REST APIs.
+The Angular frontend communicates with the Spring Boot backend through a secured REST API.
+
+```text
+┌──────────────┐   REST / JSON   ┌──────────────────┐    JPA    ┌─────────┐
+│   Angular    │ ──────────────► │   Spring Boot    │ ────────► │  MySQL  │
+│  (Frontend)  │ ◄────────────── │    (Backend)     │ ◄──────── │   (DB)  │
+└──────────────┘      JWT        └──────────────────┘           └─────────┘
+```
+
+---
 
 ## Features
 
-### Student
+### Students
 
-* Register and log in
-* Browse available courses
-* Subscribe to courses
-* Access course content
-* Watch educational videos
-* Access PDF learning materials
-* Take quizzes
-* Track learning progress
-* Schedule meetings with professors
+- Register and log in securely.
+- Browse the course catalog and subscribe to courses.
+- Access course content, watch educational videos, and download PDF materials.
+- Take interactive quizzes and review results.
+- Track learning progress across courses.
+- Schedule meetings with professors.
+- Take part in course discussions.
 
-### Professor
+### Professors
 
-* Create and manage courses
-* Manage course content
-* Add videos and PDF documents
-* Create quizzes
-* Manage enrolled students
-* Schedule meetings with students
-* Monitor student learning progress
+- Create and manage courses.
+- Organize course content and upload videos and PDF documents.
+- Create and manage quizzes.
+- Manage enrolled students.
+- Schedule meetings with students.
+- Monitor student learning progress.
 
-### Notifications
+### Security and Notifications
 
-* Email notifications for course subscriptions
-* Notifications related to course updates and activities
+- JWT-based authentication.
+- Role-based access control (student / professor).
+- Secured API endpoints.
+- Email notifications for course subscriptions.
+- Notifications for course updates and activities.
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/1.png" width="48%" alt="EduCare screenshot 1" />
+  <img src="docs/2.png" width="48%" alt="EduCare screenshot 2" />
+</p>
+<p align="center">
+  <img src="docs/3.png" width="48%" alt="EduCare screenshot 3" />
+  <img src="docs/4.png" width="48%" alt="EduCare screenshot 4" />
+</p>
+
+---
 
 ## Technology Stack
 
-| Layer    | Technology  |
-| -------- | ----------- |
-| Frontend | Angular 16  |
-| Backend  | Spring Boot |
-| Database | MySQL       |
-| API      | REST API    |
+| Layer                | Technology        |
+| -------------------- | ----------------- |
+| Frontend             | Angular 16        |
+| Backend              | Java, Spring Boot |
+| Database             | MySQL             |
+| API                  | REST              |
+| Authentication       | JWT               |
+| Build / Dependencies | Maven, npm        |
+| Version Control      | Git and GitHub    |
 
-## Project Highlights
-
-* Full-stack web application
-* Role-based functionality for students and professors
-* Course and enrollment management
-* Interactive quizzes and learning content
-* Learning progress tracking
-* Meeting scheduling
-* Email notification integration
-* Responsive Angular interface
+---
 
 ## Project Structure
 
@@ -69,27 +125,41 @@ The project follows a full-stack architecture where the Angular frontend communi
 E-Learning-Platform-Project/
 │
 ├── backend/
-│   └── Spring Boot application
+│   ├── src/
+│   ├── .env              # Local environment variables (not committed)
+│   ├── run.sh            # Startup script (loads .env, runs the app)
+│   ├── mvnw
+│   └── pom.xml
 │
 ├── frontend/
-│   └── Angular application
+│   ├── src/
+│   ├── package.json
+│   └── angular.json
 │
+├── docs/                 # Screenshots and documentation
+│   ├── 1.png
+│   ├── 2.png
+│   ├── 3.png
+│   └── 4.png
+│
+├── .gitignore
 └── README.md
 ```
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-Before running the project, make sure you have installed:
+Make sure the following are installed:
 
-* Node.js
-* npm
-* Angular CLI
-* Java JDK
-* Maven
-* MySQL
-* Git
+- [Git](https://git-scm.com/)
+- Java JDK
+- [Maven](https://maven.apache.org/)
+- [Node.js and npm](https://nodejs.org/)
+- [Angular CLI](https://angular.io/cli)
+- [MySQL](https://www.mysql.com/)
 
 ### Clone the Repository
 
@@ -98,143 +168,160 @@ git clone https://github.com/sirineelayeb/E-Learning-Platform-Project.git
 cd E-Learning-Platform-Project
 ```
 
-## Backend Setup
+### Backend Setup
 
-Navigate to the backend directory:
+#### 1. Configure environment variables
 
 ```bash
 cd backend
+touch .env
 ```
 
-Install the Maven dependencies:
+Add the variables required by the application. For example:
+
+```env
+JWT_SECRET=your_secure_jwt_secret
+```
+
+Add your database and any other required variables using the names referenced in `src/main/resources/application.properties`.
+
+> **Important:** Never commit your `.env` file or expose database credentials or your JWT secret.
+
+#### 2. Start the backend
+
+Make sure MySQL is running and the database is configured, then:
 
 ```bash
-./mvnw install
+chmod +x run.sh
+./run.sh
 ```
 
-Start the Spring Boot application:
+The script loads the variables from `.env` and starts the Spring Boot application with Maven. Alternatively, start it manually:
 
 ```bash
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
-> On Windows, use `mvnw.cmd` instead of `./mvnw`.
+The backend is available at **http://localhost:8080**.
 
-Make sure MySQL is running and the database configuration in the Spring Boot application is correctly configured before starting the backend.
+### Frontend Setup
 
-## Frontend Setup
-
-Open another terminal and navigate to the frontend:
+Open a second terminal:
 
 ```bash
 cd frontend
-```
-
-Install the npm dependencies:
-
-```bash
 npm install
+npm start
 ```
 
-Start the Angular development server:
+You can also use `ng serve`. The frontend is available at **http://localhost:4200** and reloads automatically when source files change.
 
-```bash
-ng serve
-```
-
-The application will be available at:
-
-```text
-http://localhost:4200/
-```
-
-The application automatically reloads when source files are modified.
+---
 
 ## Build
 
-### Frontend
-
-To create a production build:
+**Frontend**
 
 ```bash
-ng build
+cd frontend
+npm run build
 ```
 
-The generated files will be available in the `dist/` directory.
-
-### Backend
-
-To build the Spring Boot application:
+**Backend**
 
 ```bash
-./mvnw clean package
+cd backend
+mvn clean package
 ```
+
+The generated JAR is placed in `backend/target/`.
+
+---
 
 ## Testing
 
-### Frontend Unit Tests
-
-Run the Angular tests with:
+**Frontend unit tests**
 
 ```bash
+cd frontend
 ng test
 ```
 
-## API
+**Backend tests**
 
-The backend provides REST APIs used by the Angular frontend for:
+```bash
+cd backend
+mvn test
+```
 
-* Authentication
-* User management
-* Course management
-* Course enrollment
-* Learning content
-* Quizzes
-* Meetings
-* Progress tracking
-* Notifications
+---
 
-## Future Improvements
+## API Modules
 
-Possible future improvements include:
+The backend exposes REST APIs for the following modules:
 
-* Online video conferencing
-* Advanced learning analytics
-* Course recommendations
-* In-app real-time notifications
-* Digital certificates
+- Authentication and authorization
+- User management
+- Course management
+- Course enrollment
+- Learning resources and content
+- Quizzes and quiz results
+- Meeting scheduling
+- Learning progress tracking
+- Forum and discussions
+- Notifications
+- File management
 
-## Repository
+---
 
-[View the project on GitHub](https://github.com/sirineelayeb/E-Learning-Platform-Project)
+## Roadmap
+
+- Online video conferencing
+- Advanced learning analytics
+- Personalized course recommendations
+- Real-time in-app notifications
+- Digital certificates
+
+---
 
 ## Contributing
 
 Contributions are welcome.
 
-To contribute:
-
 1. Fork the repository.
 2. Create a feature branch:
 
-```bash
-git checkout -b feature/your-feature
-```
+   ```bash
+   git checkout -b feature/your-feature
+   ```
 
 3. Commit your changes:
 
-```bash
-git commit -m "Add your feature"
-```
+   ```bash
+   git commit -m "Add your feature description"
+   ```
 
-4. Push your branch:
+4. Push the branch:
 
-```bash
-git push origin feature/your-feature
-```
+   ```bash
+   git push origin feature/your-feature
+   ```
 
-5. Open a Pull Request.
+5. Open a Pull Request describing your changes.
 
-## License
+---
 
-This project was developed for educational and development purposes.
+## Team
+
+EduCare was designed and developed by a two-person team:
+
+| Name              | Role        |
+| ----------------- | ----------- |
+| **Ikram AYOUB**   | Team Member |
+| **Syrine ELAYEB** | Team Member |
+
+---
+
+## Repository
+
+[View EduCare on GitHub](https://github.com/sirineelayeb/E-Learning-Platform-Project)
