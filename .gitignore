@@ -1,0 +1,22 @@
+cat > .gitignore <<'EOF'
+# Java / Maven
+backend/target/
+
+# Uploaded files
+backend/uploads/
+
+# Environment variables
+.env
+.env.*
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+EOF
